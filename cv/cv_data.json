@@ -1,7 +1,7 @@
 {
   "_meta": {
     "descripcion": "Fuente de verdad para generación de CVs de JDG. Para datos de portfolio web (imágenes, proyectos individuales de empleadores), ver proyectos.json.",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "ultima_actualizacion": "2026-12-18",
     "inicio_carrera": "2021-08",
     "convencion_experiencia": "Los resúmenes de 'perfiles_disponibles' mencionan años de experiencia. Cualquier IA que use o actualice este archivo debe recalcular los años transcurridos desde 'inicio_carrera' hasta la fecha actual y, si algún texto quedó desactualizado (años, empleo actual, capacidades nuevas), proponer la corrección al usuario en lugar de ignorarlo.",
@@ -31,12 +31,12 @@
       "resumen": "Ingeniero Civil con especialización en estructuras y más de 5 años de experiencia en proyectos industriales de gran escala. Cálculo y diseño de estructuras de acero y hormigón aplicando normativas CIRSOC, AISC y ACI. Experiencia en etapas conceptual, básica, detalle, fabricación y montaje, incluyendo gestión de obra y trato directo con clientes. Docente universitario activo en la UNR."
     },
     "sistemas": {
-      "tagline": "Ingeniero Civil · Desarrollo de Sistemas de Gestión · Firebase & Google Ecosystem",
-      "resumen": "Ingeniero Civil con perfil híbrido orientado al diseño y desarrollo de sistemas de gestión operacional. Diseña productos web completos desde arquitectura de datos, experiencia de usuario y reglas de negocio hasta despliegue, documentación y operación. Experiencia en Firebase, Firestore, Auth, Hosting, Google Drive, generación de PDFs, automatización documental y herramientas de gestión para procesos comerciales y operativos."
+      "tagline": "Ingeniero Civil · Sistemas de Gestión & Automatización con IA · Firebase & Google Ecosystem",
+      "resumen": "Ingeniero Civil con perfil híbrido orientado al diseño y desarrollo de sistemas de gestión operacional y automatización con IA. Diseña productos web completos desde arquitectura de datos, experiencia de usuario y reglas de negocio hasta despliegue, documentación y operación en producción. Experiencia en Firebase, Google Apps Script y Workspace, pipelines de datos, generación de documentos y n8n. Diseña y opera su propio sistema multiagente de IA sobre una VPS Linux, y dirige agentes de desarrollo (Claude Code, Codex) con control humano, tests y gates de calidad."
     },
     "todoterreno": {
       "tagline": "Ingeniero Civil · Diseño Estructural & Sistemas de Gestión · Proyectos Industriales",
-      "resumen": "Ingeniero Civil con especialización en estructuras y más de 5 años de experiencia en proyectos industriales. Perfil híbrido: combina cálculo estructural de acero y hormigón con diseño e implementación de sistemas de gestión completos, desde arquitectura de datos y reglas de negocio hasta interfaces web, documentos PDF, dashboards y operación. Construye soluciones propias con Firebase, Google Apps Script, AppSheet, Looker Studio, Python y JavaScript sobre infraestructura gratuita o de bajo costo. Docente universitario activo en la UNR. Inglés B2 certificado."
+      "resumen": "Ingeniero Civil con especialización en estructuras y más de 5 años de experiencia en proyectos industriales. Perfil híbrido: combina cálculo estructural de acero y hormigón con diseño e implementación de sistemas de gestión completos, desde arquitectura de datos y reglas de negocio hasta interfaces web, documentos PDF, dashboards y operación. Construye soluciones propias con Firebase, Google Apps Script, AppSheet, Looker Studio, Python, JavaScript y n8n sobre infraestructura gratuita o de bajo costo, y opera su propio sistema de agentes de IA en una VPS Linux. Docente universitario activo en la UNR. Inglés B2 certificado."
     }
   },
   "educacion": {
@@ -120,7 +120,7 @@
       {
         "id": "sistemas_gestion",
         "nombre": "Desarrollo de Sistemas de Gestión",
-        "descripcion": "Diseño de sistemas de gestión multi-entidad: arquitectura de datos, reglas de negocio, interfaces CRUD, presupuestos, documentos HTML exportables a PDF, trazabilidad operativa y dashboards. Desarrollo con Firebase Auth, Cloud Firestore, Firebase Hosting, HTML/CSS/JavaScript vanilla, Google Drive, Apps Script, AppSheet y Looker Studio.",
+        "descripcion": "Diseño de sistemas de gestión multi-entidad: arquitectura de datos, reglas de negocio, interfaces CRUD, presupuestos, documentos HTML exportables a PDF, trazabilidad operativa y dashboards. Desarrollo con Firebase Auth, Cloud Firestore, Firebase Hosting, HTML/CSS/JavaScript vanilla, Google Drive, Apps Script, AppSheet y Looker Studio. Automatización con n8n y Docker, servidores Linux, y desarrollo dirigiendo agentes de IA (Claude Code, Codex).",
         "incluir_en": [
           "sistemas",
           "todoterreno"
@@ -373,6 +373,51 @@
       },
       {
         "nombre": "UX operacional",
+        "destacado": false,
+        "categoria": "sistemas",
+        "incluir_en": [
+          "sistemas",
+          "todoterreno"
+        ]
+      },
+      {
+        "nombre": "Agentes de IA (Claude Code / Codex)",
+        "destacado": true,
+        "categoria": "sistemas",
+        "incluir_en": [
+          "sistemas",
+          "todoterreno"
+        ]
+      },
+      {
+        "nombre": "n8n",
+        "destacado": false,
+        "categoria": "sistemas",
+        "incluir_en": [
+          "sistemas",
+          "todoterreno"
+        ]
+      },
+      {
+        "nombre": "Docker",
+        "destacado": false,
+        "categoria": "sistemas",
+        "incluir_en": [
+          "sistemas",
+          "todoterreno"
+        ]
+      },
+      {
+        "nombre": "Linux / VPS",
+        "destacado": false,
+        "categoria": "sistemas",
+        "incluir_en": [
+          "sistemas",
+          "todoterreno"
+        ]
+      },
+      {
+        "nombre": "Node.js",
         "destacado": false,
         "categoria": "sistemas",
         "incluir_en": [
@@ -1145,6 +1190,49 @@
     "_nota": "Proyectos personales o de emprendimiento con alto valor diferencial. Pueden aparecer como sección propia o embebidos en experiencia según el perfil.",
     "items": [
       {
+        "id": "sistema_agentes_ia_vps",
+        "nombre": "Sistema Personal de Agentes de IA sobre VPS Propia",
+        "rol": "Arquitectura, dirección de desarrollo con IA, integración y operación",
+        "fecha": "2026-08",
+        "fecha_fin": null,
+        "descripcion": "Sistema multiagente de IA que opera 24/7 en un servidor Linux propio y funciona como oficina técnica y secretaría digital: coordina proyectos de ingeniería y software, agenda, correo, presupuestos y CV desde Telegram, una app iOS o la terminal. Comenzó como un orquestador propio (AI-OS: planner, aprobación humana, registro de auditoría y ejecución controlada) y luego migró a un framework open source mantenido (Hermes Agent). Llegó a 10 bots especializados y se consolidó en un gateway único con skills por especialidad, comunicación entre agentes, red privada y recuperación automática ante cortes del proveedor de IA. Juan definió arquitectura, roles, permisos y reglas de gobierno, dirigió a los agentes de IA (Codex, Claude Code) que escribieron el código, aprobó cada cambio y opera el sistema.",
+        "stack": [
+          "Linux (Ubuntu) / systemd",
+          "Docker",
+          "Tailscale (VPN)",
+          "Hermes Agent",
+          "Claude Code",
+          "Codex CLI",
+          "Python",
+          "Node.js",
+          "n8n",
+          "Telegram Bot API",
+          "MCP (Model Context Protocol)",
+          "Google Calendar / Gmail / Drive APIs",
+          "Notion API",
+          "GitHub",
+          "Firebase",
+          "faster-whisper"
+        ],
+        "logros": [
+          "Diseño y operación de un sistema multiagente de IA 24/7 en VPS Linux propia: hasta 10 bots especializados, hoy consolidados en un gateway único con acceso por Telegram, app iOS y terminal.",
+          "Consolidación de la plataforma en un host de 7,6 GB: de un proceso por bot a un gateway multiplexado con tope de memoria y reinicio programado, migrando 10 perfiles a skills sin pérdida de datos.",
+          "Red de acceso privado con exposición mínima: VPN (Tailscale) para las apps propias, SSH sólo con clave, firewall, y servicios internos (agentes, n8n, APIs) sin exposición a Internet.",
+          "Comunicación entre agentes (A2A) con autenticación por par, protección anti-bucle y protocolo de traspaso de archivos verificado por hash.",
+          "Recuperación automática ante cuota agotada del proveedor de IA: el trabajo interrumpido se reanuda sin intervención humana (33 tests, recuperación real observada en 3 bots).",
+          "Gobierno de IA: roles de agentes especialistas con implementador y revisor separados, aprobación humana obligatoria para push y deploy, secretos fuera de Git y auditoría de software de terceros antes de instalarlo.",
+          "Integraciones con Google Calendar, Gmail, Drive, Notion, GitHub y Firebase, y un servidor MCP de mínimo privilegio para que una clienta consulte los datos de su negocio desde el chat.",
+          "30 skills propias (cálculo estructural, catálogos de proveedores, presupuestos de ingeniería, CV, correo formal, n8n) y transcripción local de audios sin enviar datos a terceros.",
+          "Prototipo previo de orquestador propio (AI-OS, ~4.100 tests) y decisión de migrar a un framework mantenido en lugar de seguir construyendo infraestructura propia."
+        ],
+        "incluir_en": [
+          "sistemas",
+          "todoterreno"
+        ],
+        "destacado": true,
+        "imagenes": []
+      },
+      {
         "id": "wash_motion",
         "nombre": "Wash Motion — Plataforma de Gestión para Red de Lavaderos",
         "rol": "Diseño, desarrollo e implementación integral",
@@ -1237,6 +1325,15 @@
         "motivo_destaque": "BNA Firmat: recalce + ampliación en edificio institucional en servicio. Alta complejidad geotécnica y constructiva.",
         "incluir_en": [
           "estructural",
+          "todoterreno"
+        ]
+      },
+      {
+        "ref_id": "sistema_agentes_ia_vps",
+        "seccion_origen": "proyectos_propios",
+        "motivo_destaque": "Sistema multiagente de IA propio en producción 24/7: arquitectura, red privada, gobierno de IA y recuperación automática.",
+        "incluir_en": [
+          "sistemas",
           "todoterreno"
         ]
       }
