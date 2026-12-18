@@ -1,8 +1,8 @@
 {
   "_meta": {
     "descripcion": "Fuente de verdad para generación de CVs de JDG. Para datos de portfolio web (imágenes, proyectos individuales de empleadores), ver proyectos.json.",
-    "version": "1.7.1",
-    "ultima_actualizacion": "2026-07-09",
+    "version": "1.8.0",
+    "ultima_actualizacion": "2026-12-18",
     "inicio_carrera": "2021-08",
     "convencion_experiencia": "Los resúmenes de 'perfiles_disponibles' mencionan años de experiencia. Cualquier IA que use o actualice este archivo debe recalcular los años transcurridos desde 'inicio_carrera' hasta la fecha actual y, si algún texto quedó desactualizado (años, empleo actual, capacidades nuevas), proponer la corrección al usuario en lugar de ignorarlo.",
     "logo": "logoclaro.svg",
@@ -781,10 +781,10 @@
         "proyectos": [
           {
             "id": "av_sistema_gestion_presupuestos",
-            "nombre": "Sistema Integral de Gestión y Presupuestos — AREA VIVA",
+            "nombre": "Sistema de Gestión, Presupuestos y Catálogos de Proveedores — AREA VIVA",
             "fecha": "2026-04",
             "fecha_fin": null,
-            "descripcion": "Diseño y desarrollo integral de una plataforma web para gestión comercial, presupuestaria y operativa de proyectos de interiorismo y amoblamiento. El sistema centraliza clientes, proveedores, categorías, catálogo unificado de artículos, proyectos, ambientes, presupuestos, documentos comerciales y seguimiento hasta entrega. Incluye autenticación de usuarios, reglas de seguridad, autosave, generación de salidas PDF versionadas, integración con Google Drive para imágenes y datos crudos de proveedores, y flujos administrativos con doble confirmación para edición de base maestra.",
+            "descripcion": "Diseño, desarrollo y operación en producción de la plataforma web de un estudio de interiorismo y amoblamiento, en reemplazo de su software anterior; en uso por 4 personas del estudio. Centraliza clientes, proveedores, catálogo unificado, proyectos en Kanban, presupuestos por categorías (amoblamientos configurables, marmolería, complementos, cuotas) en ARS/USD con tipo de cambio automático, motor fiscal de precios netos (IVA, IIBB, DREI) y documentos comerciales (presupuesto, compras, margen, presentación en Slides y PDF combinado). Catálogos de 10 proveedores importados con pipelines Apps Script desde Excel en Drive a Firestore, con validador determinista, aprobación humana y n8n. Juan definió reglas de negocio, arquitectura y criterios de QA, dirigió agentes de IA (Claude Code, Codex) para la implementación y ejecutó los releases a producción. 8 releases versionados (v1.0 a v1.10, jun–dic 2026).",
             "tags": [
               "sistema de gestión",
               "presupuestos",
@@ -793,12 +793,24 @@
               "Cloud Firestore",
               "Firebase Hosting",
               "JavaScript Vanilla",
+              "Google Apps Script",
               "Google Drive",
+              "Google Slides",
+              "Gmail",
               "PDF",
+              "ETL",
+              "n8n",
+              "Docker",
+              "Node.js",
+              "Python",
+              "automatización",
+              "IA aplicada",
+              "orquestación de agentes de IA",
               "arquitectura de datos",
               "UX operacional",
               "interiorismo",
-              "gestión comercial"
+              "gestión comercial",
+              "impuestos"
             ],
             "imagenes": [],
             "stack": [
@@ -808,20 +820,30 @@
               "HTML",
               "CSS",
               "JavaScript Vanilla",
-              "Google Drive",
-              "html2pdf.js"
+              "Google Apps Script + clasp",
+              "Google Drive / Sheets / Slides / Gmail",
+              "pdf-lib",
+              "Node.js",
+              "Python (openpyxl)",
+              "n8n",
+              "Docker",
+              "DolarAPI",
+              "Claude Code",
+              "Codex"
             ],
             "logros": [
-              "Diseño de modelo de datos unificado para clientes, proveedores, categorías, artículos, proyectos, ambientes, presupuestos, paquetes, checklists, configuración y logs.",
-              "Implementación de CRUDs operativos con patrones reutilizables, validación, escape de HTML, timestamps de servidor y estados de edición.",
-              "Sistema de presupuestos con márgenes diferenciados por producto, soporte para artículos en USD con conversión y congelamiento de valores en ARS.",
-              "Generación de cuatro salidas documentales: lista de compras por proveedor, tabulado clásico, presupuesto estético con imágenes y checklist imprimible de seguimiento.",
-              "Diseño de flujo de autosave con guardado forzado antes de generar documentos o enviar emails, evitando presupuestos renderizados con cambios pendientes.",
-              "Arquitectura de PDFs versionados y cacheados, con invalidación ante cambios relevantes para optimizar tiempos y mantener trazabilidad documental.",
-              "Integración con Google Drive para imágenes de productos, datos crudos de proveedores y almacenamiento de documentos generados.",
-              "Definición de reglas operativas para administración segura del catálogo maestro, con advertencias visuales y doble confirmación antes de modificar la base.",
-              "Documentación técnica viva del proyecto: decisiones arquitectónicas, contexto, bitácora, lecciones aprendidas y convenciones de desarrollo."
-            ]
+              "Puesta en producción de un sistema de gestión y presupuestos para estudio de interiorismo: 8 releases versionados (v1.0 → v1.10, jun–dic 2026) con backup previo, verificación por hash de lo desplegado y rollback documentado.",
+              "Sistema en uso diario por 4 personas del estudio; el armado de un presupuesto pasó de unas 6 horas a 1 hora (estimación del equipo).",
+              "Automatización de catálogos de 10 proveedores (1.838 artículos) mediante pipelines ETL en Google Apps Script, de listas Excel en Drive a Firestore, con mapeo por encabezado y controles fail-closed.",
+              "Motor fiscal de precios netos (IVA, IIBB y DREI por ítem) con IVA discriminado en el documento al cliente, validado con el contador.",
+              "Validador determinista e importación segura de catálogos: diff de altas, bajas y precios, aprobación humana con token firmado al archivo aprobado, n8n en Docker y 400 tests automáticos.",
+              "IA aplicada con control humano: corrección automática de cambios de formato en listas de proveedores donde la IA sólo propone, se re-valida de forma determinista y aprueba una persona.",
+              "Generación automática de documentos comerciales (presupuesto al cliente, compras por proveedor, margen, presentación en Google Slides y PDF combinado) con caché por hash y envío por Gmail.",
+              "Presupuestador multimoneda ARS/USD con tipo de cambio compartido, plantillas reutilizables por ambiente y trazabilidad de costos por componente.",
+              "Seguridad y gobierno de datos: roles por custom claims, reglas de Firestore testeadas en emulador, auditoría de cambios y aprobación de precios manuales por superadmin.",
+              "Dirección de agentes de IA para el desarrollo (Claude Code como conductor, Codex como implementador/revisor) con gates de especificación y QA, registro de 86 decisiones de arquitectura y documentación técnica viva."
+            ],
+            "_nota": "Fuente: dossier area-viva-dossier.md (2026-12-18). Impacto 6 h → 1 h por presupuesto es estimación de Juan, no medición."
           }
         ]
       },
